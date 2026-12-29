@@ -1,0 +1,66 @@
+media:
+  input: img
+  output: img
+
+content:
+  - name: tienda
+    label: Configuración de la tienda
+    type: file
+    path: data/tienda.json
+    format: json
+    fields:
+      - name: nombre
+        label: Nombre de la tienda
+        type: string
+      - name: subtitulo
+        label: Subtítulo o frase de portada
+        type: string
+      - name: whatsapp
+        label: WhatsApp para pedidos (con código de país, sin +)
+        type: string
+      - name: imagenPrincipal
+        label: Foto de portada
+        type: image
+      - name: coloresDisponibles
+        label: Colores disponibles de rosas
+        type: string
+        list: true
+
+  - name: productos
+    label: Catálogo de productos
+    type: file
+    path: data/productos.json
+    format: json
+    fields:
+      - name: productos
+        label: Arreglos y productos
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre del arreglo
+            type: string
+            required: true
+          - name: categoria
+            label: Categoría
+            type: select
+            options:
+              creatable: true
+              values:
+                - Ramos
+                - Cajas
+                - Especiales
+          - name: precio
+            label: Precio (USD)
+            type: number
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+          - name: imagen
+            label: Foto del producto
+            type: image
+          - name: disponible
+            label: Mostrar en catálogo
+            type: boolean
+            default: true
