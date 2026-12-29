@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER DE ROSAS — Catálogo</title>
+
+  <!-- Tipografía editorial: Cormorant Garamond (Títulos) e Inter (Interfaz) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            marfil: '#FAF9F6',
+            piedra: '#ECEAE4',
+            borde: '#E2DFD7',
+            carbon: '#1C1B19',
+            secundario: '#6E6A63',
+            borgona: '#5A1E2A',
+            borgonaOscuro: '#43141E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            none: '0px',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-marfil text-carbon font-sans antialiased selection:bg-borgona/15 selection:text-borgona">
+
+  <!-- ===================================================================== -->
+  <!-- ENCABEZADO FIJO                                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-marfil/95 backdrop-blur-sm border-b border-borde">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Nombre de la tienda en texto tipográfico -->
+      <a href="#inicio" id="header-store-name" class="font-serif text-lg sm:text-xl tracking-[0.18em] uppercase text-carbon hover:text-borgona transition-colors">
+        ATELIER DE ROSAS
+      </a>
+
+      <!-- Navegación simple de texto -->
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.14em] text-secundario">
+        <a href="#catalogo" class="hover:text-carbon transition-colors">Catálogo</a>
+        <a href="#envios" class="hover:text-carbon transition-colors">Envíos</a>
+        <a href="#contacto" class="hover:text-carbon transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Botón de texto para abrir el resumen del pedido -->
+      <button
+        id="open-cart-btn"
+        type="button"
+        class="text-xs uppercase tracking-[0.14em] text-carbon hover:text-borgona transition-colors py-2 cursor-pointer"
+      >
+        Pedido (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- PORTADA EDITORIAL EN 2 COLUMNAS                                       -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="border-b border-borde">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Columna izquierda: Texto -->
+        <div class="lg:col-span-6 space-y-6">
+          <p id="hero-tag" class="text-[11px] uppercase tracking-[0.2em] text-secundario">
+            Colección Floral
+          </p>
+          <h1 id="hero-title" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.08] text-carbon">
+            Rosas seleccionadas con sobriedad y oficio.
+          </h1>
+          <p id="hero-description" class="text-sm sm:text-base text-secundario leading-relaxed max-w-md font-light">
+            Ramos clásicos, cajas florales y rosas eternas preparadas bajo pedido. Selecciona tu arreglo y coordina la entrega directamente por WhatsApp.
+          </p>
+          <div class="pt-2">
+            <a
+              href="#catalogo"
+              class="inline-block px-7 py-3.5 bg-carbon text-marfil text-xs uppercase tracking-[0.16em] hover:bg-borgona transition-colors rounded-none"
+            >
+              Ver catálogo
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Marcador de posición limpio 4:3 -->
+        <div class="lg:col-span-6">
+          <div id="hero-image-container" class="w-full aspect-[4/3] bg-piedra border border-borde flex flex-col items-center justify-center text-center overflow-hidden">
+            <span class="text-xs uppercase tracking-[0.18em] text-secundario">Imagen principal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CATÁLOGO: FILTROS, BÚSQUEDA Y GRILLA                                  -->
+  <!-- ===================================================================== -->
+  <main id="catalogo" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+    <!-- Cabecera de sección y controles -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-borde">
+      <!-- Pestañas de categoría -->
+      <div id="category-tabs" class="flex items-center gap-6 overflow-x-auto pb-1 md:pb-0">
+        <!-- Generado dinámicamente -->
+      </div>
+
+      <!-- Búsqueda minimalista con borde inferior -->
+      <div class="w-full md:w-64">
+        <label for="search-input" class="sr-only">Buscar en el catálogo</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar arreglo..."
+          class="w-full bg-transparent border-b border-borde py-2 text-sm text-carbon placeholder:text-secundario/70 focus:outline-none focus:border-carbon transition-colors rounded-none"
+        />
+      </div>
+    </div>
+
+    <!-- Contador discreto -->
+    <div class="flex items-center justify-between py-6">
+      <p id="results-count" class="text-xs text-secundario tracking-wide">
+        Cargando catálogo...
+      </p>
+      <button
+        id="clear-filters-btn"
+        type="button"
+        class="hidden text-xs text-borgona underline underline-offset-4 hover:text-borgonaOscuro cursor-pointer"
+      >
+        Restablecer filtros
+      </button>
+    </div>
+
+    <!-- Grilla de productos: 1 móvil, 2 tablet, 3 escritorio -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+      <!-- Tarjetas generadas dinámicamente -->
+    </div>
+
+    <!-- Estado vacío -->
+    <div id="empty-state" class="hidden py-20 text-center border border-borde bg-piedra/30">
+      <p class="font-serif text-2xl text-carbon">Sin resultados</p>
+      <p class="text-sm text-secundario mt-2">
+        No hay arreglos que coincidan con tu búsqueda actual.
+      </p>
+      <button
+        id="empty-reset-btn"
+        type="button"
+        class="mt-6 px-6 py-2.5 border border-carbon text-xs uppercase tracking-[0.14em] text-carbon hover:bg-carbon hover:text-marfil transition-colors rounded-none cursor-pointer"
+      >
+        Ver todo el catálogo
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN INFORMATIVA: ENVÍOS Y PEDIDOS                                 -->
+  <!-- ===================================================================== -->
+  <section id="envios" class="border-t border-borde bg-marfil">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="mb-12">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-secundario">Proceso</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal text-carbon mt-2">
+          Envíos y pedidos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+        <div class="border-t border-borde pt-6">
+          <span class="font-serif text-2xl text-borgona">01</span>
+          <h3 class="text-sm uppercase tracking-[0.12em] font-medium text-carbon mt-3">
+            Selección y detalle
+          </h3>
+          <p class="text-sm text-secundario leading-relaxed mt-2 font-light">
+            Elige el arreglo, el color de las rosas y la cantidad deseada. Puedes añadir una dedicatoria para la tarjeta sin costo adicional.
+          </p>
+        </div>
+
+        <div class="border-t border-borde pt-6">
+          <span class="font-serif text-2xl text-borgona">02</span>
+          <h3 class="text-sm uppercase tracking-[0.12em] font-medium text-carbon mt-3">
+            Confirmación por WhatsApp
+          </h3>
+          <p class="text-sm text-secundario leading-relaxed mt-2 font-light">
+            Al enviar tu pedido se genera un mensaje ordenado en WhatsApp para confirmar disponibilidad, dirección y horario de entrega.
+          </p>
+        </div>
+
+        <div class="border-t border-borde pt-6">
+          <span class="font-serif text-2xl text-borgona">03</span>
+          <h3 class="text-sm uppercase tracking-[0.12em] font-medium text-carbon mt-3">
+            Entrega programada
+          </h3>
+          <p class="text-sm text-secundario leading-relaxed mt-2 font-light">
+            Coordinamos entregas el mismo día o programadas para la fecha que necesites, cuidando la presentación de cada detalle.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PIE DE PÁGINA MINIMALISTA                                             -->
+  <!-- ===================================================================== -->
+  <footer id="contacto" class="border-t border-borde">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <p id="footer-store-name" class="font-serif text-lg tracking-[0.18em] uppercase text-carbon">
+            ATELIER DE ROSAS
+          </p>
+          <p id="footer-note" class="text-xs text-secundario mt-2 leading-relaxed max-w-md">
+            Catálogo floral digital. Entregas a domicilio previa coordinación por WhatsApp.
+          </p>
+        </div>
+
+        <div class="sm:text-right">
+          <button
+            id="footer-whatsapp-link"
+            type="button"
+            class="text-xs uppercase tracking-[0.14em] text-carbon underline underline-offset-4 hover:text-borgona transition-colors cursor-pointer"
+          >
+            Escribir por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE DETALLE DEL PRODUCTO                                         -->
+  <!-- ===================================================================== -->
+  <div
+    id="product-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-carbon/45 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-marfil border border-borde rounded-none">
+      <!-- Botón cerrar en texto plano -->
+      <button
+        id="close-modal-btn"
+        type="button"
+        class="absolute top-5 right-5 z-10 text-xs uppercase tracking-[0.14em] text-secundario hover:text-carbon py-1 px-2 cursor-pointer"
+      >
+        Cerrar
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Izquierda: Recuadro Imagen 4:5 -->
+        <div
+          id="modal-image-container"
+          class="md:col-span-5 bg-piedra border-b md:border-b-0 md:border-r border-borde aspect-[4/5] md:aspect-auto md:min-h-[420px] flex items-center justify-center overflow-hidden"
+        >
+          <!-- Placeholder o foto -->
+        </div>
+
+        <!-- Derecha: Detalles y configuración -->
+        <div class="md:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+          <div>
+            <p id="modal-category" class="text-[11px] uppercase tracking-[0.18em] text-secundario"></p>
+            <h2 id="modal-title" class="font-serif text-3xl font-normal text-carbon mt-1"></h2>
+            <p id="modal-tallos" class="text-xs text-secundario mt-1"></p>
+            <p id="modal-price" class="text-lg font-medium text-borgona mt-3"></p>
+
+            <p id="modal-description" class="text-sm text-secundario leading-relaxed mt-4 font-light"></p>
+
+            <!-- Selector de color -->
+            <div class="mt-7">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-carbon mb-2.5">
+                Color: <span id="modal-color-label" class="text-secundario normal-case tracking-normal"></span>
+              </p>
+              <div id="modal-colors" class="flex flex-wrap gap-2">
+                <!-- Botones generados dinámicamente -->
+              </div>
+            </div>
+
+            <!-- Selector de cantidad -->
+            <div class="mt-6">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-carbon mb-2.5">
+                Cantidad
+              </p>
+              <div class="inline-flex items-center border border-borde">
+                <button
+                  id="modal-qty-dec"
+                  type="button"
+                  class="px-3.5 py-2 text-xs text-carbon hover:bg-piedra transition-colors cursor-pointer"
+                  aria-label="Disminuir cantidad"
+                >-</button>
+                <span id="modal-qty-value" class="px-5 py-2 text-xs text-carbon border-x border-borde">1</span>
+                <button
+                  id="modal-qty-inc"
+                  type="button"
+                  class="px-3.5 py-2 text-xs text-carbon hover:bg-piedra transition-colors cursor-pointer"
+                  aria-label="Aumentar cantidad"
+                >+</button>
+              </div>
+            </div>
+
+            <!-- Campo opcional para dedicatoria -->
+            <div class="mt-6">
+              <label for="modal-dedication" class="block text-[11px] uppercase tracking-[0.14em] text-carbon mb-2">
+                Dedicatoria <span class="text-secundario normal-case tracking-normal">(opcional)</span>
+              </label>
+              <textarea
+                id="modal-dedication"
+                rows="2"
+                maxlength="160"
+                placeholder="Escribe un mensaje breve para la tarjeta..."
+                class="w-full bg-transparent border border-borde px-3 py-2 text-sm text-carbon placeholder:text-secundario/60 focus:outline-none focus:border-carbon rounded-none resize-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Botón de acción -->
+          <div class="mt-8 pt-6 border-t border-borde">
+            <button
+              id="modal-add-btn"
+              type="button"
+              class="w-full py-3.5 px-5 bg-carbon text-marfil text-xs uppercase tracking-[0.15em] hover:bg-borgona transition-colors rounded-none cursor-pointer"
+            >
+              Añadir al pedido
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL LATERAL (DRAWER) DE PEDIDO                                      -->
+  <!-- ===================================================================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-carbon/40 backdrop-blur-[2px]">
+    <aside
+      id="cart-drawer"
+      class="absolute right-0 top-0 h-full w-full max-w-md bg-marfil border-l border-borde flex flex-col rounded-none"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Resumen de pedido"
+    >
+      <!-- Cabecera Drawer -->
+      <div class="px-6 py-5 border-b border-borde flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-2xl font-normal text-carbon">Pedido</h2>
+          <p class="text-xs text-secundario">Resumen de selección</p>
+        </div>
+        <button
+          id="close-cart-btn"
+          type="button"
+          class="text-xs uppercase tracking-[0.14em] text-secundario hover:text-carbon py-1 px-2 cursor-pointer"
+        >
+          Cerrar
+        </button>
+      </div>
+
+      <!-- Lista de productos -->
+      <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 divide-y divide-borde">
+        <!-- Generado dinámicamente -->
+      </div>
+
+      <!-- Pie del Drawer -->
+      <div class="p-6 border-t border-borde bg-marfil">
+        <div class="flex items-baseline justify-between mb-1">
+          <span class="text-xs uppercase tracking-[0.14em] text-secundario">Subtotal</span>
+          <span id="cart-subtotal" class="font-serif text-2xl text-carbon">$0.00</span>
+        </div>
+        <p class="text-[11px] text-secundario mb-5">
+          El envío se coordina directamente al confirmar tu pedido por WhatsApp.
+        </p>
+        <button
+          id="cart-whatsapp-btn"
+          type="button"
+          class="w-full py-3.5 px-5 bg-borgona text-marfil text-xs uppercase tracking-[0.15em] hover:bg-borgonaOscuro transition-colors disabled:opacity-40 disabled:cursor-not-allowed rounded-none cursor-pointer"
+        >
+          Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICACIÓN DISCRETA (TOAST)                                         -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300"
+  >
+    <div class="px-5 py-3 bg-carbon text-marfil text-xs tracking-[0.08em] rounded-none">
+      <span id="toast-text">Añadido al pedido</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DEL CATÁLOGO CONECTADO A PAGES CMS                             -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =======================================================================
+       1. DATOS DE RESPALDO (FALLBACK)
+       Se usan automáticamente si los archivos data/tienda.json o
+       data/productos.json no están disponibles (ej. vista previa local).
+       ======================================================================= */
+    const FALLBACK_TIENDA = {
+      nombre: "ATELIER DE ROSAS",
+      etiqueta: "Colección Floral",
+      tituloPortada: "Rosas seleccionadas con sobriedad y oficio.",
+      descripcionPortada:
+        "Ramos clásicos, cajas florales y rosas eternas preparadas bajo pedido. Selecciona tu arreglo y coordina la entrega directamente por WhatsApp.",
+      imagenPortada: "",
+      whatsapp: "593990000000",
+      moneda: "$",
+      coloresDisponibles: ["Roja", "Blanca", "Rosada", "Durazno"],
+      notaPie: "Catálogo floral digital. Entregas a domicilio previa coordinación por WhatsApp.",
+    };
+
+    const FALLBACK_PRODUCTOS = [
+      {
+        nombre: "Ramo Clásico de Rosas",
+        categoria: "Ramos",
+        precio: 28,
+        tallos: "12 tallos · Papel algodón",
+        descripcion:
+          "Rosas de tallo largo seleccionadas el mismo día, envueltas en papel algodón natural y atadas con cinta de lino.",
+        imagen: "",
+        disponible: true,
+      },
+      {
+        nombre: "Caja Cilíndrica",
+        categoria: "Cajas",
+        precio: 54,
+        tallos: "24 tallos · Caja rígida mate",
+        descripcion:
+          "Arreglo en sombrerera cilíndrica de acabado mate con hidratación interna en espuma floral para mayor durabilidad.",
+        imagen: "",
+        disponible: true,
+      },
+      {
+        nombre: "Ramo Blanco y Eucalipto",
+        categoria: "Ramos",
+        precio: 32,
+        tallos: "12 tallos · Follaje de eucalipto",
+        descripcion:
+          "Composición serena de rosas claras acompañadas de ramas frescas de eucalipto plateado y envoltura neutra.",
+        imagen: "",
+        disponible: true,
+      },
+      {
+        nombre: "Rosa Eterna en Cúpula",
+        categoria: "Eternas",
+        precio: 42,
+        tallos: "1 rosa preservada · Vidrio y madera",
+        descripcion:
+          "Rosa natural tratada para conservar su forma y textura durante años, presentada bajo cúpula de vidrio con base de madera oscura.",
+        imagen: "",
+        disponible: true,
+      },
+      {
+        nombre: "Caja de Rosas Eternas",
+        categoria: "Eternas",
+        precio: 76,
+        tallos: "9 rosas preservadas · Caja cuadrada",
+        descripcion:
+          "Arreglo duradero en caja cuadrada rígida que no requiere agua ni mantenimiento, ideal para espacios interiores.",
+        imagen: "",
+        disponible: true,
+      },
+      {
+        nombre: "Bouquet de Gran Formato",
+        categoria: "Especiales",
+        precio: 88,
+        tallos: "36 tallos · Calidad exportación",
+        descripcion:
+          "Ramo estructurado de gran volumen con rosas de botón amplio y tallos largos, preparado para ocasiones memorables.",
+        imagen: "",
+        disponible: true,
+      },
+    ];
+
+    /* =======================================================================
+       2. ESTADO DE LA APLICACIÓN
+       ======================================================================= */
+    const state = {
+      tienda: { ...FALLBACK_TIENDA },
+      productos: [],
+      categorias: ["Todos"],
+      categoriaActiva: "Todos",
+      busqueda: "",
+      carrito: [], // { key, nombre, tallos, color, dedicatoria, precio, cantidad }
+      modalProducto: null,
+      modalColor: "",
+      modalCantidad: 1,
+    };
+
+    /* =======================================================================
+       3. UTILIDADES
+       ======================================================================= */
+    function formatearPrecio(monto) {
+      const simbolo = (state.tienda.moneda || "$").trim();
+      const numero = Number(monto || 0).toFixed(2);
+      return simbolo.length > 1 ? `${simbolo} ${numero}` : `${simbolo}${numero}`;
+    }
+
+    function normalizarRutaImagen(ruta) {
+      if (!ruta || typeof ruta !== "string") return "";
+      const limpia = ruta.trim();
+      if (!limpia) return "";
+      return limpia.startsWith("http") ? limpia : limpia.replace(/^\/+/, "");
+    }
+
+    function escapeHtml(texto) {
+      return String(texto || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * Renderiza el marcador de posición minimalista o la imagen real con
+     * respaldo automático en caso de error de carga.
+     */
+    function renderBloqueImagen(rutaImagen, textoAlt, textoPlaceholder) {
+      const placeholderHtml = `
+        <div class="w-full h-full flex items-center justify-center text-center p-4 select-none bg-piedra">
+          <span class="text-xs uppercase tracking-[0.18em] text-secundario">${escapeHtml(textoPlaceholder)}</span>
+        </div>
+      `;
+
+      const src = normalizarRutaImagen(rutaImagen);
+      if (src) {
+        return `
+          <img
+            src="${escapeHtml(src)}"
+            alt="${escapeHtml(textoAlt)}"
+            class="w-full h-full object-cover"
+            onerror="this.parentElement.innerHTML = decodeURIComponent('${encodeURIComponent(placeholderHtml)}')"
+          />
+        `;
+      }
+
+      return placeholderHtml;
+    }
+
+    let toastTimer;
+    function mostrarToast(texto) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = texto;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function abrirWhatsApp(mensaje) {
+      const numero = String(state.tienda.whatsapp || "").replace(/[^\d]/g, "");
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    /* =======================================================================
+       4. CARGA DINÁMICA DESDE data/tienda.json Y data/productos.json
+       ======================================================================= */
+    async function cargarDatos() {
+      const cacheBuster = Date.now();
+
+      try {
+        const resTienda = await fetch(`data/tienda.json?v=${cacheBuster}`);
+        if (!resTienda.ok) throw new Error("No se pudo cargar data/tienda.json");
+        const dataTienda = await resTienda.json();
+        state.tienda = { ...FALLBACK_TIENDA, ...dataTienda };
+      } catch (err) {
+        state.tienda = { ...FALLBACK_TIENDA };
+      }
+
+      try {
+        const resProductos = await fetch(`data/productos.json?v=${cacheBuster}`);
+        if (!resProductos.ok) throw new Error("No se pudo cargar data/productos.json");
+        const dataProductos = await resProductos.json();
+        const lista = Array.isArray(dataProductos)
+          ? dataProductos
+          : Array.isArray(dataProductos.productos)
+          ? dataProductos.productos
+          : FALLBACK_PRODUCTOS;
+        state.productos = lista.filter((p) => p && p.disponible !== false);
+      } catch (err) {
+        state.productos = FALLBACK_PRODUCTOS.filter((p) => p.disponible !== false);
+      }
+
+      // Construir categorías manteniendo orden de aparición
+      const catsUnicas = [];
+      state.productos.forEach((p) => {
+        if (p.categoria && !catsUnicas.includes(p.categoria)) {
+          catsUnicas.push(p.categoria);
+        }
+      });
+      state.categorias = ["Todos", ...catsUnicas];
+    }
+
+    function aplicarDatosTienda() {
+      const t = state.tienda;
+      document.title = `${t.nombre} — Catálogo`;
+      document.getElementById("header-store-name").textContent = t.nombre;
+      document.getElementById("footer-store-name").textContent = t.nombre;
+      document.getElementById("hero-tag").textContent = t.etiqueta || "";
+      document.getElementById("hero-title").textContent = t.tituloPortada || "";
+      document.getElementById("hero-description").textContent = t.descripcionPortada || "";
+      document.getElementById("footer-note").textContent = t.notaPie || "";
+
+      document.getElementById("hero-image-container").innerHTML = renderBloqueImagen(
+        t.imagenPortada,
+        t.nombre,
+        "Imagen principal"
+      );
+    }
+
+    /* =======================================================================
+       5. RENDERIZADO DE CATEGORÍAS Y GRILLA
+       ======================================================================= */
+    function renderCategorias() {
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = state.categorias
+        .map((cat) => {
+          const activa = state.categoriaActiva === cat;
+          return `
+            <button
+              type="button"
+              data-cat="${escapeHtml(cat)}"
+              class="pb-2 text-xs uppercase tracking-[0.14em] whitespace-nowrap transition-colors border-b cursor-pointer ${
+                activa
+                  ? "border-carbon text-carbon font-medium"
+                  : "border-transparent text-secundario hover:text-carbon"
+              }"
+            >
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll("button[data-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.categoriaActiva = btn.dataset.cat;
+          renderCategorias();
+          renderProductos();
+        });
+      });
+    }
+
+    function obtenerProductosFiltrados() {
+      const q = state.busqueda.trim().toLowerCase();
+      return state.productos.filter((p) => {
+        const porCat = state.categoriaActiva === "Todos" || p.categoria === state.categoriaActiva;
+        const porTexto =
+          !q ||
+          (p.nombre || "").toLowerCase().includes(q) ||
+          (p.categoria || "").toLowerCase().includes(q) ||
+          (p.tallos || "").toLowerCase().includes(q) ||
+          (p.descripcion || "").toLowerCase().includes(q);
+        return porCat && porTexto;
+      });
+    }
+
+    function renderProductos() {
+      const grid = document.getElementById("products-grid");
+      const empty = document.getElementById("empty-state");
+      const count = document.getElementById("results-count");
+      const clearBtn = document.getElementById("clear-filters-btn");
+
+      const filtrados = obtenerProductosFiltrados();
+
+      count.textContent =
+        filtrados.length === 1
+          ? "1 opción disponible"
+          : `${filtrados.length} opciones disponibles`;
+
+      const hayFiltro = state.categoriaActiva !== "Todos" || state.busqueda.trim() !== "";
+      clearBtn.classList.toggle("hidden", !hayFiltro);
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtrados
+        .map((p) => {
+          const idxReal = state.productos.indexOf(p);
+          return `
+            <article
+              data-product-idx="${idxReal}"
+              class="group cursor-pointer flex flex-col"
+            >
+              <!-- Contenedor 4:5 limpio -->
+              <div class="w-full aspect-[4/5] bg-piedra border border-borde overflow-hidden transition-colors group-hover:border-carbon/40">
+                ${renderBloqueImagen(p.imagen, p.nombre, "Imagen · 4:5")}
+              </div>
+
+              <!-- Información del producto -->
+              <div class="pt-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-secundario">
+                    ${escapeHtml(p.categoria)}
+                  </p>
+                  <div class="flex items-baseline justify-between gap-3 mt-1">
+                    <h3 class="font-serif text-xl font-normal text-carbon group-hover:text-borgona transition-colors">
+                      ${escapeHtml(p.nombre)}
+                    </h3>
+                    <span class="text-sm font-medium text-carbon shrink-0">
+                      ${formatearPrecio(p.precio)}
+                    </span>
+                  </div>
+                  ${
+                    p.tallos
+                      ? `<p class="text-xs text-secundario mt-1 font-light">${escapeHtml(p.tallos)}</p>`
+                      : ""
+                  }
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-borde/70 flex items-center justify-end">
+                  <span class="text-[11px] uppercase tracking-[0.14em] text-carbon underline underline-offset-4 group-hover:text-borgona transition-colors">
+                    Ver opción
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll("article[data-product-idx]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const prod = state.productos[Number(card.dataset.productIdx)];
+          if (prod) abrirModal(prod);
+        });
+      });
+    }
+
+    /* =======================================================================
+       6. MODAL DE DETALLE
+       ======================================================================= */
+    function abrirModal(producto) {
+      const colores =
+        Array.isArray(state.tienda.coloresDisponibles) && state.tienda.coloresDisponibles.length > 0
+          ? state.tienda.coloresDisponibles
+          : FALLBACK_TIENDA.coloresDisponibles;
+
+      state.modalProducto = producto;
+      state.modalColor = colores[0];
+      state.modalCantidad = 1;
+
+      document.getElementById("modal-dedication").value = "";
+      actualizarModal();
+
+      const modal = document.getElementById("product-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function cerrarModal() {
+      const modal = document.getElementById("product-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function actualizarModal() {
+      const p = state.modalProducto;
+      if (!p) return;
+
+      const colores =
+        Array.isArray(state.tienda.coloresDisponibles) && state.tienda.coloresDisponibles.length > 0
+          ? state.tienda.coloresDisponibles
+          : FALLBACK_TIENDA.coloresDisponibles;
+
+      document.getElementById("modal-image-container").innerHTML = renderBloqueImagen(
+        p.imagen,
+        p.nombre,
+        "Imagen · 4:5"
+      );
+      document.getElementById("modal-category").textContent = p.categoria || "";
+      document.getElementById("modal-title").textContent = p.nombre || "";
+      document.getElementById("modal-tallos").textContent = p.tallos || "";
+      document.getElementById("modal-price").textContent = formatearPrecio(p.precio);
+      document.getElementById("modal-description").textContent = p.descripcion || "";
+      document.getElementById("modal-color-label").textContent = state.modalColor;
+      document.getElementById("modal-qty-value").textContent = state.modalCantidad;
+
+      const colorsEl = document.getElementById("modal-colors");
+      colorsEl.innerHTML = colores
+        .map((color) => {
+          const activo = state.modalColor === color;
+          return `
+            <button
+              type="button"
+              data-color="${escapeHtml(color)}"
+              class="px-3.5 py-2 text-xs border transition-colors rounded-none cursor-pointer ${
+                activo
+                  ? "border-carbon bg-carbon text-marfil"
+                  : "border-borde bg-transparent text-carbon hover:border-carbon/50"
+              }"
+            >
+              ${escapeHtml(color)}
+            </button>
+          `;
+        })
+        .join("");
+
+      colorsEl.querySelectorAll("button[data-color]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.modalColor = btn.dataset.color;
+          actualizarModal();
+        });
+      });
+    }
+
+    /* =======================================================================
+       7. DRAWER DE PEDIDO Y WHATSAPP
+       ======================================================================= */
+    function agregarAlCarrito(producto, color, cantidad, dedicatoria) {
+      const notaLimpia = dedicatoria.trim();
+      const key = `${producto.nombre}__${color}__${notaLimpia}`;
+      const existente = state.carrito.find((item) => item.key === key);
+
+      if (existente) {
+        existente.cantidad += cantidad;
+      } else {
+        state.carrito.push({
+          key,
+          nombre: producto.nombre,
+          tallos: producto.tallos || "",
+          color,
+          dedicatoria: notaLimpia,
+          precio: Number(producto.precio || 0),
+          cantidad,
+        });
+      }
+      renderCarrito();
+    }
+
+    function cambiarCantidad(key, delta) {
+      const idx = state.carrito.findIndex((i) => i.key === key);
+      if (idx === -1) return;
+      state.carrito[idx].cantidad += delta;
+      if (state.carrito[idx].cantidad <= 0) {
+        state.carrito.splice(idx, 1);
+      }
+      renderCarrito();
+    }
+
+    function quitarItem(key) {
+      state.carrito = state.carrito.filter((i) => i.key !== key);
+      renderCarrito();
+    }
+
+    function renderCarrito() {
+      const container = document.getElementById("cart-items");
+      const countEl = document.getElementById("cart-count");
+      const subtotalEl = document.getElementById("cart-subtotal");
+      const sendBtn = document.getElementById("cart-whatsapp-btn");
+
+      const totalUnidades = state.carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      const subtotal = state.carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+
+      countEl.textContent = totalUnidades;
+      subtotalEl.textContent = formatearPrecio(subtotal);
+      sendBtn.disabled = state.carrito.length === 0;
+
+      if (state.carrito.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center">
+            <p class="font-serif text-xl text-carbon">Tu pedido está vacío</p>
+            <p class="text-xs text-secundario mt-2">
+              Selecciona una opción del catálogo para comenzar.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.carrito
+        .map(
+          (item) => `
+          <div class="py-4 first:pt-0">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h4 class="font-serif text-lg text-carbon leading-snug">${escapeHtml(item.nombre)}</h4>
+                <p class="text-xs text-secundario mt-0.5">
+                  Color ${escapeHtml(item.color)}${item.tallos ? ` · ${escapeHtml(item.tallos)}` : ""}
+                </p>
+                ${
+                  item.dedicatoria
+                    ? `<p class="text-[11px] text-secundario italic mt-1">"${escapeHtml(item.dedicatoria)}"</p>`
+                    : ""
+                }
+              </div>
+              <span class="text-sm font-medium text-carbon shrink-0">
+                ${formatearPrecio(item.precio * item.cantidad)}
+              </span>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between">
+              <div class="inline-flex items-center border border-borde">
+                <button
+                  type="button"
+                  data-dec="${encodeURIComponent(item.key)}"
+                  class="px-2.5 py-1 text-xs text-carbon hover:bg-piedra cursor-pointer"
+                  aria-label="Disminuir cantidad"
+                >-</button>
+                <span class="px-3 py-1 text-xs text-carbon border-x border-borde">${item.cantidad}</span>
+                <button
+                  type="button"
+                  data-inc="${encodeURIComponent(item.key)}"
+                  class="px-2.5 py-1 text-xs text-carbon hover:bg-piedra cursor-pointer"
+                  aria-label="Aumentar cantidad"
+                >+</button>
+              </div>
+
+              <button
+                type="button"
+                data-remove="${encodeURIComponent(item.key)}"
+                class="text-[11px] uppercase tracking-[0.12em] text-secundario hover:text-borgona underline underline-offset-4 cursor-pointer"
+              >
+                Quitar
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      container.querySelectorAll("button[data-dec]").forEach((btn) => {
+        btn.addEventListener("click", () => cambiarCantidad(decodeURIComponent(btn.dataset.dec), -1));
+      });
+      container.querySelectorAll("button[data-inc]").forEach((btn) => {
+        btn.addEventListener("click", () => cambiarCantidad(decodeURIComponent(btn.dataset.inc), 1));
+      });
+      container.querySelectorAll("button[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => quitarItem(decodeURIComponent(btn.dataset.remove)));
+      });
+    }
+
+    function abrirCarrito() {
+      document.getElementById("cart-overlay").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function cerrarCarrito() {
+      document.getElementById("cart-overlay").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function enviarPedidoWhatsApp() {
+      if (state.carrito.length === 0) return;
+
+      const detalle = state.carrito
+        .map((item, i) => {
+          const nota = item.dedicatoria ? `\n   Dedicatoria: "${item.dedicatoria}"` : "";
+          return `${i + 1}. ${item.nombre} (Color: ${item.color}) x${item.cantidad} — ${formatearPrecio(
+            item.precio * item.cantidad
+          )}${nota}`;
+        })
+        .join("\n\n");
+
+      const total = state.carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
+
+      const mensaje =
+        `Hola ${state.tienda.nombre}, deseo realizar el siguiente pedido:\n\n` +
+        `${detalle}\n\n` +
+        `Total estimado: ${formatearPrecio(total)}\n` +
+        `Quedo atento para confirmar disponibilidad y envío.`;
+
+      abrirWhatsApp(mensaje);
+    }
+
+    /* =======================================================================
+       8. INICIALIZACIÓN
+       ======================================================================= */
+    async function init() {
+      await cargarDatos();
+      aplicarDatosTienda();
+      renderCategorias();
+      renderProductos();
+      renderCarrito();
+
+      // Búsqueda
+      const searchInput = document.getElementById("search-input");
+      searchInput.addEventListener("input", (e) => {
+        state.busqueda = e.target.value;
+        renderProductos();
+      });
+
+      // Restablecer filtros
+      const resetAll = () => {
+        state.categoriaActiva = "Todos";
+        state.busqueda = "";
+        searchInput.value = "";
+        renderCategorias();
+        renderProductos();
+      };
+      document.getElementById("clear-filters-btn").addEventListener("click", resetAll);
+      document.getElementById("empty-reset-btn").addEventListener("click", resetAll);
+
+      // Modal
+      document.getElementById("close-modal-btn").addEventListener("click", cerrarModal);
+      document.getElementById("product-modal").addEventListener("click", (e) => {
+        if (e.target.id === "product-modal") cerrarModal();
+      });
+
+      document.getElementById("modal-qty-dec").addEventListener("click", () => {
+        if (state.modalCantidad > 1) {
+          state.modalCantidad -= 1;
+          document.getElementById("modal-qty-value").textContent = state.modalCantidad;
+        }
+      });
+
+      document.getElementById("modal-qty-inc").addEventListener("click", () => {
+        state.modalCantidad += 1;
+        document.getElementById("modal-qty-value").textContent = state.modalCantidad;
+      });
+
+      document.getElementById("modal-add-btn").addEventListener("click", () => {
+        const p = state.modalProducto;
+        if (!p) return;
+        const dedicatoria = document.getElementById("modal-dedication").value;
+        agregarAlCarrito(p, state.modalColor, state.modalCantidad, dedicatoria);
+        cerrarModal();
+        mostrarToast("Añadido al pedido");
+      });
+
+      // Drawer Pedido
+      document.getElementById("open-cart-btn").addEventListener("click", abrirCarrito);
+      document.getElementById("close-cart-btn").addEventListener("click", cerrarCarrito);
+      document.getElementById("cart-overlay").addEventListener("click", (e) => {
+        if (e.target.id === "cart-overlay") cerrarCarrito();
+      });
+      document.getElementById("cart-whatsapp-btn").addEventListener("click", enviarPedidoWhatsApp);
+
+      // Enlace WhatsApp del footer
+      document.getElementById("footer-whatsapp-link").addEventListener("click", () => {
+        abrirWhatsApp(`Hola ${state.tienda.nombre}, quisiera información sobre sus arreglos.`);
+      });
+
+      // Tecla Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          cerrarModal();
+          cerrarCarrito();
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
