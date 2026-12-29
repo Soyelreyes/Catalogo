@@ -3,9 +3,8 @@
     {
       "nombre": "Ramo Clásico 12 Rosas",
       "categoria": "Ramos",
-      "precio": 25,
+      "precio": 28,
       "descripcion": "Doce rosas frescas envueltas en papel artesanal con lazo de tela.",
-      "imagen": "",
       "disponible": true
     },
     {
@@ -13,7 +12,6 @@
       "categoria": "Cajas",
       "precio": 48,
       "descripcion": "Veinticuatro rosas seleccionadas en caja rígida con hidratación floral.",
-      "imagen": "",
       "disponible": true
     }
   ]
